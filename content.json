@@ -1,16 +1,4 @@
 {
-  "testimonialsSection": {
-    "title": "O que dizem os clientes",
-    "sub": "Feedback de quem já usa o Natu Diet na rotina."
-  },
-  "testimonials": [
-    {
-      "name": "Maria ",
-      "rating": "5",
-      "text": "chegou tudo certinho, comecei a tomar e perdi 6kg em 2 semanas ",
-      "image": "https://fl3qgkrpsyztpvgw.public.blob.vercel-storage.com/feedback/1789086595797-d9v3ha-feedback.png"
-    }
-  ],
   "brand": {
     "name": "Natu Diet",
     "tag": "Composto · Multi Ervas"
@@ -53,7 +41,7 @@
     },
     "water": {
       "k": "Água",
-      "v": "≥ 3 L / dia",
+      "v": "3 L / dia",
       "d": "Hidratação mínima recomendada durante o uso do composto."
     }
   },

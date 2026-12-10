@@ -48,11 +48,9 @@ module.exports = async (req, res) => {
     return;
   }
 
-  // Testimonials live in their own key (testimonials_list) now, managed by dedicated
-  // endpoints, so a general content save can never clobber feedback that arrived after
-  // the admin's page was loaded. Strip it here as a safety net even if the client
-  // still sends a (possibly stale) copy.
+  // Depoimentos foram retirados do site; nunca grava esses campos junto com o conteúdo.
   delete content.testimonials;
+  delete content.testimonialsSection;
 
   const kvUrl = process.env.KV_REST_API_URL;
   const kvToken = process.env.KV_REST_API_TOKEN;
