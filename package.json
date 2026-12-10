@@ -2,6 +2,6 @@
   "name": "natu-diet-site",
   "private": true,
   "engines": {
-    "node": "20.x"
+    "node": "26.x"
   }
 }
