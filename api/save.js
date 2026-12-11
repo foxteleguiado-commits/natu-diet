@@ -42,7 +42,7 @@ module.exports = async (req, res) => {
 
   if (!(await requireAdmin(req, res, token))) return;
 
-  if (!content || typeof content !== 'object') {
+  if (!content || typeof content !== 'object' || Array.isArray(content) || JSON.stringify(content).length > 200000) {
     res.status(400).json({ error: 'Conteudo invalido' });
     return;
   }
@@ -66,11 +66,11 @@ module.exports = async (req, res) => {
     });
     if (!setResp.ok) {
       const detail = await setResp.text();
-      res.status(502).json({ error: 'Falha ao salvar no banco', detail });
+      res.status(502).json({ error: 'Falha ao salvar no banco' });
       return;
     }
   } catch (err) {
-    res.status(500).json({ error: 'Erro ao salvar', detail: String(err) });
+    res.status(500).json({ error: 'Erro ao salvar' });
     return;
   }
 

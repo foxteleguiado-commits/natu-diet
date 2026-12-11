@@ -1,3 +1,5 @@
+const { rateLimit } = require('./_auth');
+
 function parseUA(ua) {
   var browser = 'Desconhecido';
   if (/Edg\//.test(ua)) browser = 'Edge';
@@ -34,12 +36,15 @@ module.exports = async (req, res) => {
     return;
   }
 
+  // Robôs que disparam visitas sem parar não enchem o banco
+  if (!(await rateLimit(req, 'visita', 60, 60))) { res.status(204).end(); return; }
+
   const xff = req.headers['x-forwarded-for'] || '';
   const ip = (Array.isArray(xff) ? xff[0] : xff).split(',')[0].trim() || (req.socket && req.socket.remoteAddress) || '';
-  const ua = req.headers['user-agent'] || '';
+  const ua = String(req.headers['user-agent'] || '').slice(0, 400);
   const parsed = parseUA(ua);
-  const path = (req.body && req.body.path) || '';
-  const referrer = req.headers['referer'] || '';
+  const path = String((req.body && req.body.path) || '').slice(0, 200);
+  const referrer = String(req.headers['referer'] || '').slice(0, 300);
 
   const entry = {
     t: Date.now(),
@@ -60,6 +65,6 @@ module.exports = async (req, res) => {
     if (ip) await fetch(`${url}/sadd/unique_ips/${encodeURIComponent(ip)}`, { headers });
     res.status(204).end();
   } catch (err) {
-    res.status(500).json({ error: 'Erro ao registrar', detail: String(err) });
+    res.status(500).json({ error: 'Erro ao registrar' });
   }
 };

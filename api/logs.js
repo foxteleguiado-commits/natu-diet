@@ -30,6 +30,6 @@ module.exports = async (req, res) => {
 
     res.status(200).json({ total, uniqueIps, entries });
   } catch (err) {
-    res.status(500).json({ error: 'Erro ao ler logs', detail: String(err) });
+    res.status(500).json({ error: 'Erro ao ler logs' });
   }
 };

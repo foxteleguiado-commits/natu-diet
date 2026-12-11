@@ -3,11 +3,16 @@
 // 501 { error: 'shipping_not_configured' } enquanto as variáveis da SuperFrete não estiverem definidas.
 
 const { quote } = require('./_superfrete');
+const { rateLimit } = require('./_auth');
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'Method not allowed' });
+    return;
+  }
+  if (!(await rateLimit(req, 'frete', 30, 60))) {
+    res.status(429).json({ error: 'Muitas consultas seguidas. Aguarde um minuto e tente de novo.' });
     return;
   }
   const b = req.body || {};

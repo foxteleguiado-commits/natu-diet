@@ -49,4 +49,13 @@ async function requireAdmin(req, res, token) {
   return true;
 }
 
-module.exports = { requireAdmin, clientIp };
+// Limite simples de pedidos por IP (protege contra robôs e abuso das rotas públicas).
+// Devolve true quando ainda está dentro do limite.
+async function rateLimit(req, name, limit, seconds) {
+  const key = 'rl:' + name + ':' + encodeURIComponent(clientIp(req));
+  const n = Number(await kv(`incr/${key}`)) || 0;
+  if (n === 1) await kv(`expire/${key}/${seconds}`);
+  return n === 0 || n <= limit;   // sem banco configurado, não bloqueia
+}
+
+module.exports = { requireAdmin, rateLimit, clientIp };

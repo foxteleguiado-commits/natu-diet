@@ -16,6 +16,7 @@
 
 const fallbackContent = require('../content.json');
 const superfrete = require('./_superfrete');
+const { rateLimit } = require('./_auth');
 
 const PLANS = ['p30', 'p60'];
 const METHODS = ['pix', 'card', 'boleto'];
@@ -94,6 +95,10 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'Method not allowed' });
+    return;
+  }
+  if (!(await rateLimit(req, 'pedido', 10, 600))) {
+    res.status(429).json({ error: 'Muitos pedidos seguidos. Aguarde alguns minutos ou finalize pelo WhatsApp.' });
     return;
   }
 
