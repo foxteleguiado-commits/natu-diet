@@ -272,16 +272,13 @@
     hero:
       '<h2>Topo do site</h2><p class="desc">O primeiro bloco que a pessoa vê ao abrir o site.</p>' +
       '<div class="card"><strong class="card-title">Título</strong>' +
-        '<label>Linha pequena acima do título</label><input type="text" data-path="hero.eyebrow">' +
         '<div class="row"><div><label>Antes do destaque</label><input type="text" data-path="hero.titleBefore"></div>' +
         '<div><label>Palavra em destaque</label><input type="text" data-path="hero.titleEm"></div>' +
         '<div><label>Depois do destaque</label><input type="text" data-path="hero.titleAfter"></div></div>' +
         '<div class="hint">Fica assim: [antes] <b>[destaque]</b> [depois]</div></div>' +
-      '<div class="card"><strong class="card-title">Texto e botões</strong>' +
-        '<label>Texto abaixo do título</label><textarea data-path="hero.lede"></textarea>' +
-        '<div class="row"><div><label>Botão principal</label><input type="text" data-path="hero.ctaPrimary"></div>' +
-        '<div><label>Botão secundário</label><input type="text" data-path="hero.ctaSecondary"></div></div>' +
-        '<label>Aviso do selo (abaixo dos botões)</label><input type="text" data-path="hero.note"></div>',
+      '<div class="card"><strong class="card-title">Textos</strong>' +
+        '<label>Frase abaixo do título</label><input type="text" data-path="hero.note">' +
+        '<label>Descrição do produto (aparece em "Sobre o produto", na página de cada frasco)</label><textarea data-path="hero.lede"></textarea></div>',
 
     uso:
       '<h2>Sugestão de uso</h2><p class="desc">Os 3 quadros com o modo de uso do composto.</p>' +
@@ -310,28 +307,25 @@
         '<label>Selo à direita</label><input type="text" data-path="strip.badge"></div>',
 
     precos:
-      '<h2>Preços</h2><p class="desc">Os dois cartões de venda.</p>' +
+      '<h2>Preços</h2><p class="desc">Os dois frascos: cartões da página inicial, páginas de produto e sacola.</p>' +
       '<div class="card"><strong class="card-title">Cabeçalho</strong>' +
-        '<label>Título da seção</label><input type="text" data-path="pricing.title">' +
-        '<label>Subtítulo</label><textarea data-path="pricing.sub"></textarea></div>' +
+        '<label>Título da seção</label><input type="text" data-path="pricing.title"></div>' +
       '<div class="card"><strong class="card-title">Cartão 30 cápsulas</strong>' +
         '<div class="row"><div><label>Nome</label><input type="text" data-path="pricing.p30.name"></div>' +
         '<div><label>Selo</label><input type="text" data-path="pricing.p30.tag"></div>' +
-        '<div><label>Etiqueta do canto</label><input type="text" data-path="pricing.p30.flag"></div></div>' +
-        '<div class="row"><div><label>Preço (só número)</label><input type="text" data-path="pricing.p30.price"></div>' +
-        '<div><label>Texto do botão</label><input type="text" data-path="pricing.p30.cta"></div></div>' +
-        '<label>Observação</label><textarea data-path="pricing.p30.note"></textarea></div>' +
+        '<div><label>Dias de uso (calcula o preço por dia)</label><input type="text" data-path="pricing.p30.flag"></div></div>' +
+        '<label>Preço (só número)</label><input type="text" data-path="pricing.p30.price">' +
+        '<label>Descrição curta (página do produto)</label><textarea data-path="pricing.p30.note"></textarea></div>' +
       '<div class="card"><strong class="card-title">Cartão 60 cápsulas</strong>' +
         '<div class="row"><div><label>Nome</label><input type="text" data-path="pricing.p60.name"></div>' +
         '<div><label>Selo</label><input type="text" data-path="pricing.p60.tag"></div>' +
-        '<div><label>Etiqueta do canto</label><input type="text" data-path="pricing.p60.flag"></div></div>' +
-        '<div class="row"><div><label>Preço (só número)</label><input type="text" data-path="pricing.p60.price"></div>' +
-        '<div><label>Texto do botão</label><input type="text" data-path="pricing.p60.cta"></div></div>' +
+        '<div><label>Dias de uso (calcula o preço por dia)</label><input type="text" data-path="pricing.p60.flag"></div></div>' +
+        '<label>Preço (só número)</label><input type="text" data-path="pricing.p60.price">' +
         '<label>Faixa "mais pedido"</label><input type="text" data-path="pricing.p60.badge">' +
-        '<label>Observação</label><textarea data-path="pricing.p60.note"></textarea></div>',
+        '<label>Descrição curta (página do produto)</label><textarea data-path="pricing.p60.note"></textarea></div>',
 
     contra:
-      '<h2>Contraindicações</h2><p class="desc">Lista de avisos exibida no rodapé do site.</p>' +
+      '<h2>Contraindicações</h2><p class="desc">Lista exibida em "Quem não deve usar?" e na página de cada frasco.</p>' +
       '<div class="card">' + [0,1,2,3,4].map(function(j){
         return '<label>Item ' + (j+1) + '</label><input type="text" data-path="contraindicacoes.' + j + '">';
       }).join('') + '</div>',
@@ -339,8 +333,7 @@
     rodape:
       '<h2>Autenticidade e rodapé</h2><p class="desc">Textos finais de confiança e regulatórios.</p>' +
       '<div class="card"><label>Texto de autenticidade</label><textarea data-path="autenticidade"></textarea>' +
-        '<label>Linha final (regulatório)</label><textarea data-path="fine"></textarea>' +
-        '<label>Linha do rodapé (antes do telefone)</label><input type="text" data-path="footer.line"></div>'
+        '<label>Texto do rodapé (abaixo da logo)</label><textarea data-path="fine"></textarea></div>'
   };
 
   var sidebar = document.getElementById('sidebar');

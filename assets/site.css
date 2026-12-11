@@ -467,3 +467,15 @@ h1,h2,h3,h4{ font-weight:700; letter-spacing:-.03em; line-height:1.12; }
   .use .v{ font-size:32px; margin-top:4px; }
   .use .d{ margin-top:8px; font-size:15px; }
 }
+
+/* ---- acesso e atalhos ---- */
+.skip{ position:absolute; left:12px; top:-60px; z-index:100; background:var(--green); color:#fff; padding:10px 16px; border-radius:10px; text-decoration:none; font-weight:600; }
+.skip:focus{ top:12px; }
+main:focus{ outline:none; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+.float-wa{ display:none; }
+@media (max-width:980px){
+  .float-wa{ display:flex; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); width:56px; height:56px; background:var(--wa); border:none; box-shadow:0 12px 28px -10px rgba(10,31,44,.45); transition:transform .2s ease, opacity .2s ease; }
+  .float-wa .ico{ color:#fff; }
+  body.co-open .float-wa, .mobile-menu.open ~ .float-wa{ opacity:0; pointer-events:none; transform:scale(.8); }
+}

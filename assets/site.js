@@ -56,6 +56,10 @@ var CHECKOUT_CONFIG = {
       document.querySelectorAll('[data-price="' + p + '"]').forEach(function(el){ el.textContent = 'R$ ' + d.priceTxt; });
       document.querySelectorAll('[data-perday="' + p + '"]').forEach(function(el){ el.textContent = d.perDay ? 'R$ ' + num(d.perDay) + ' por dia' : ''; });
     });
+    // preço nos dados que o Google lê (segue o painel)
+    document.querySelectorAll('script[data-ld]').forEach(function(sc){
+      try { var j = JSON.parse(sc.textContent), d = plan(sc.getAttribute('data-ld')); if(d.price){ j.offers.price = d.price.toFixed(2); sc.textContent = JSON.stringify(j); } } catch(e){}
+    });
     var a = plan('p30'), b = plan('p60');
     document.querySelectorAll('[data-save]').forEach(function(el){
       if(a.perDay && b.perDay && b.perDay < a.perDay){
@@ -107,18 +111,19 @@ var CHECKOUT_CONFIG = {
   }
 
   /* ---------- rolagem suave sem "#secao" no endereço ---------- */
+  var ALIAS = { precos:'produtos', topo:'conteudo', contraindicacoes:'duvidas' };
   document.addEventListener('click', function(e){
     if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest && e.target.closest('a[href^="#"]');
     if(!a) return;
-    var id = a.getAttribute('href').slice(1), t = id ? $(id) : null;
+    var id = ALIAS[a.getAttribute('href').slice(1)] || a.getAttribute('href').slice(1), t = id ? $(id) : null;
     if(!t) return;
     e.preventDefault();
     t.scrollIntoView({ behavior:'smooth', block:'start' });
     if(location.hash) history.replaceState(null, '', location.pathname + location.search);
   });
   if(location.hash){
-    var ht = $(location.hash.slice(1));
+    var hid = location.hash.slice(1), ht = $(ALIAS[hid] || hid);
     window.addEventListener('load', function(){ if(ht) ht.scrollIntoView({ block:'start' }); history.replaceState(null, '', location.pathname + location.search); });
   }
 
