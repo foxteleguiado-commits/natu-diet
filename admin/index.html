@@ -207,11 +207,9 @@
   var CATEGORIES = [
     { id: 'visitas', label: 'Visitas' },
     { id: 'marca', label: 'Marca e contato' },
-    { id: 'cores', label: 'Cores' },
     { id: 'hero', label: 'Topo do site' },
     { id: 'uso', label: 'Sugestão de uso' },
     { id: 'beneficios', label: 'Benefícios' },
-    { id: 'faixa', label: 'Faixa da fórmula' },
     { id: 'precos', label: 'Preços' },
     { id: 'contra', label: 'Contraindicações' },
     { id: 'rodape', label: 'Autenticidade e rodapé' }
@@ -255,7 +253,13 @@
         '<div><label>Número exibido no rodapé</label><input type="text" data-path="phoneDisplay" placeholder="(11) 99999-9999"></div></div>' +
         '<label>Mensagem — botão principal</label><textarea data-path="waMessages.hero"></textarea>' +
         '<label>Mensagem — cartão 30 cápsulas</label><textarea data-path="waMessages.p30"></textarea>' +
-        '<label>Mensagem — cartão 60 cápsulas</label><textarea data-path="waMessages.p60"></textarea></div>',
+        '<label>Mensagem — cartão 60 cápsulas</label><textarea data-path="waMessages.p60"></textarea></div>' +
+      '<div class="card"><strong class="card-title">Dados da empresa (rodapé)</strong>' +
+        '<p class="desc" style="margin:0 0 12px">Aparecem no rodapé de todas as páginas. Campo vazio não aparece.</p>' +
+        '<div class="row"><div><label>Razão social</label><input type="text" data-path="empresa.razaoSocial"></div>' +
+        '<div><label>CNPJ</label><input type="text" data-path="empresa.cnpj" placeholder="00.000.000/0000-00"></div></div>' +
+        '<label>Endereço</label><input type="text" data-path="empresa.endereco" placeholder="Rua, número, cidade/UF">' +
+        '<label>E-mail de atendimento</label><input type="email" data-path="empresa.email"></div>',
 
     cores:
       '<h2>Cores</h2><p class="desc">Clique no quadrado colorido pra escolher uma nova cor.</p>' +
