@@ -433,3 +433,5 @@ h1,h2,h3,h4{ font-weight:700; letter-spacing:-.03em; line-height:1.12; }
 @keyframes faqIn{ from{ opacity:0; transform:translateY(-6px); } to{ opacity:1; transform:none; } }
 .faq-list summary{ transition:color .2s ease; }
 .faq-list summary:hover{ color:var(--accent); }
+.other-size > span:last-child{ white-space:nowrap; font-weight:600; color:var(--ink); }
+@media (max-width:640px){ .other-size{ padding:18px 20px; } .other-size b, .other-size .os-name, .other-size .os-name span{ font-size:17px; } }
