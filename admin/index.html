@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Natu Diet — Admin</title>
@@ -373,7 +374,7 @@
     var body = document.getElementById('logsBody');
     if (!ADMIN_TOKEN) return;
     body.innerHTML = '<tr><td colspan="6" class="logs-empty">Carregando…</td></tr>';
-    fetch('../api/logs?token=' + encodeURIComponent(ADMIN_TOKEN))
+    fetch('../api/logs', { headers: { Authorization: 'Bearer ' + ADMIN_TOKEN } })
       .then(function(r){ return r.json().then(function(b){ return { ok: r.ok, body: b }; }); })
       .then(function(res){
         if (!res.ok){
@@ -434,7 +435,7 @@
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ token: token })
-    }).then(function(r){ return r.ok; }).catch(function(){ return false; });
+    }).then(function(r){ return r.ok ? true : (r.status === 429 ? 'blocked' : false); }).catch(function(){ return false; });
   }
 
   function enterAdmin(token){
@@ -447,8 +448,8 @@
     var saved = localStorage.getItem('natuDietAdminToken') || sessionStorage.getItem('natuDietAdminToken');
     if (!saved) return;
     verifyToken(saved).then(function(ok){
-      if (ok) enterAdmin(saved);
-      else {
+      if (ok === true) enterAdmin(saved);
+      else if (ok === false) {
         localStorage.removeItem('natuDietAdminToken');
         sessionStorage.removeItem('natuDietAdminToken');
       }
@@ -466,6 +467,7 @@
     btn.disabled = true; btn.textContent = 'Entrando…';
     verifyToken(pass).then(function(ok){
       btn.disabled = false; btn.textContent = 'Entrar';
+      if (ok === 'blocked'){ errEl.textContent = 'Muitas tentativas erradas. Aguarde 15 minutos e tente de novo.'; return; }
       if (!ok){ errEl.textContent = 'Senha incorreta.'; return; }
       if (remember) localStorage.setItem('natuDietAdminToken', pass);
       else sessionStorage.setItem('natuDietAdminToken', pass);

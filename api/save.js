@@ -1,3 +1,5 @@
+const { requireAdmin } = require('./_auth');
+
 async function backupToGithub(content) {
   const ghToken = process.env.GITHUB_TOKEN;
   if (!ghToken) return;
@@ -38,10 +40,7 @@ module.exports = async (req, res) => {
 
   const { token, content } = req.body || {};
 
-  if (!process.env.ADMIN_TOKEN || token !== process.env.ADMIN_TOKEN) {
-    res.status(401).json({ error: 'Senha invalida' });
-    return;
-  }
+  if (!(await requireAdmin(req, res, token))) return;
 
   if (!content || typeof content !== 'object') {
     res.status(400).json({ error: 'Conteudo invalido' });

@@ -1,9 +1,8 @@
+const { requireAdmin } = require('./_auth');
+
 module.exports = async (req, res) => {
-  const token = req.query.token || (req.headers.authorization || '').replace('Bearer ', '');
-  if (!process.env.ADMIN_TOKEN || token !== process.env.ADMIN_TOKEN) {
-    res.status(401).json({ error: 'Senha invalida' });
-    return;
-  }
+  const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, '') || req.query.token;
+  if (!(await requireAdmin(req, res, token))) return;
 
   const url = process.env.KV_REST_API_URL;
   const kvToken = process.env.KV_REST_API_TOKEN;
