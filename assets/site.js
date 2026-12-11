@@ -387,7 +387,7 @@ var CHECKOUT_CONFIG = {
 
   // Blocos aparecem suavemente quando entram na tela
   if(!calm && 'IntersectionObserver' in window){
-    var groups = ['.products', '.trust-grid', '.faq-list', '.foot-grid'];
+    var groups = ['.benefits', '.products', '.trust-grid', '.usage-grid', '.faq-list', '.foot-grid'];
     var singles = document.querySelectorAll('.sec-head, #original .wrap > *, .pdp-more h2, .other-size, .doc > *');
     var items = [];
     groups.forEach(function(g){
